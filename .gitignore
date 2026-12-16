@@ -1,0 +1,41 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Downloaded data and model files
+data/raw/
+data/processed/
+experiments/runs/
+experiments/results.csv
+
+# Hugging Face cache
+.cache/
+huggingface/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.swp*.backup
+
+# Backup files
+*.backup

@@ -1,0 +1,56 @@
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  chunks_file: data/processed/chunks.jsonl
+  metadata_file: data/processed/documents.jsonl
+  bm25_file: data/processed/bm25.pkl
+  request_log: logs/requests.jsonl
+  experiments_file: experiments/results.csv
+
+scraper:
+  base_url: https://www.rbi.org.in
+  listing_path: /scripts/BS_ViewMasterDirections.aspx
+  user_agent: "LexRAG-research-bot"
+  delay_seconds: 1.5
+  max_documents: 1000
+
+parsing:
+  parser: pymupdf
+
+chunking:
+  min_tokens: 300
+  max_tokens: 450
+  overlap_tokens: 50
+
+embedding:
+  model: BAAI/bge-base-en-v1.5
+  batch_size: 32
+  normalize: true
+
+vector_store:
+  url: http://localhost:6333
+  collection: rbi_circulars
+
+retrieval:
+  mode: hybrid_rerank
+  vector_top_k: 30
+  bm25_top_k: 30
+  rrf_k: 60
+  rerank_model: BAAI/bge-reranker-base
+  rerank_top_k: 5
+  min_rerank_score: 0.2
+
+generation:
+  provider: groq
+  model: openai/gpt-oss-120b
+  max_tokens: 4096
+  thinking: between_tools
+  effort: low
+  judge_model: openai/gpt-oss-120b
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  cache_ttl_seconds: 3600
+  cors_origin: http://localhost:8501
